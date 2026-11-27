@@ -23,9 +23,5 @@ Then open http://localhost:3000.
 
 | Part | Driver | Navigator |
 |------|--------|-----------|
-| B: migrations and models (Q4) | | |
-| B: validations (Q5) | | |
-| B: routes (Q6) | | |
-| B: AppointmentsController (Q7) | | |
-| C: AJAX booking (Q8) | | |
-| C: errors, loading state, accessibility (Q9) | | |
+| B: Rails back end (Q4–Q7) | Noura | Tithkar |
+| C: JavaScript client (Q8–Q9) | Tithkar | Noura |
