@@ -1,0 +1,12 @@
+<tr id="appointment_<%= appointment.id %>" data-starts-at="<%= appointment.starts_at.iso8601 %>">
+  <td><%= appointment.starts_at.strftime("%a %-d %b %Y, %H:%M") %></td>
+  <td><%= appointment.patient.name %></td>
+  <td><%= appointment.status %></td>
+  <td>
+    <%= button_to "Cancel",
+          physician_appointment_path(appointment.physician_id, appointment),
+          method: :delete,
+          class: "cancel",
+          "aria-label": "Cancel #{appointment.starts_at.strftime('%H:%M')} appointment for #{appointment.patient.name}" %>
+  </td>
+</tr>

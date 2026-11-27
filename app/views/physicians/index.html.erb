@@ -1,0 +1,7 @@
+<h1>Physicians</h1>
+
+<ul class="physicians">
+  <% @physicians.each do |physician| %>
+    <li><%= link_to physician.name, physician_path(physician) %></li>
+  <% end %>
+</ul>

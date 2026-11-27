@@ -1,0 +1,5 @@
+en:
+  activerecord:
+    attributes:
+      appointment:
+        starts_at: "Time slot"

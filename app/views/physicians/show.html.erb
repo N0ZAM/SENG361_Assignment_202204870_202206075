@@ -1,0 +1,52 @@
+<h1><%= @physician.name %></h1>
+<p>
+  <%= link_to "All physicians", physicians_path %> |
+  <%= link_to "Appointment list", physician_appointments_path(@physician) %>
+</p>
+
+<section aria-labelledby="slots-heading">
+  <h2 id="slots-heading">Free slots on <%= @day.strftime("%A %-d %B %Y") %></h2>
+
+  <p>
+    <label for="patient_id">Patient</label>
+    <select id="patient_id" name="patient_id">
+      <option value="">Choose a patient</option>
+      <% @patients.each do |patient| %>
+        <option value="<%= patient.id %>"><%= patient.name %></option>
+      <% end %>
+    </select>
+  </p>
+
+  <p id="booking-message" class="message" aria-live="polite" tabindex="-1"></p>
+
+  <ul id="slots" class="slots">
+    <% @slots.each do |slot| %>
+      <% time = slot[:starts_at].strftime("%H:%M") %>
+      <li>
+        <span class="time"><%= time %></span>
+        <% if slot[:free] %>
+          <button type="button"
+                  class="book"
+                  data-url="<%= physician_appointments_path(@physician, format: :json) %>"
+                  data-starts-at="<%= slot[:starts_at].iso8601 %>"
+                  aria-label="Book <%= time %> with <%= @physician.name %>">Book</button>
+        <% else %>
+          <span class="taken">Booked</span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</section>
+
+<section aria-labelledby="appointments-heading">
+  <h2 id="appointments-heading">Appointments</h2>
+  <table class="appointments">
+    <thead>
+      <tr><th scope="col">Date and time</th><th scope="col">Patient</th><th scope="col">Status</th><th scope="col">Action</th></tr>
+    </thead>
+    <tbody id="appointments">
+      <%= render partial: "appointments/appointment", collection: @appointments %>
+      <tr id="no-appointments" <%= "hidden" if @appointments.any? %>><td colspan="4">No appointments yet.</td></tr>
+    </tbody>
+  </table>
+</section>

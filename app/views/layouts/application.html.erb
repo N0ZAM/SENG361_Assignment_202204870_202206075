@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>ClinicBook | University of Hail</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/booking.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <p class="brand"><%= link_to "ClinicBook | University of Hail", root_path %></p>
+    </header>
+
+    <main>
+      <% if notice %><p class="flash notice" role="status"><%= notice %></p><% end %>
+      <% if alert %><p class="flash alert" role="alert"><%= alert %></p><% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>
